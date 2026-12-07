@@ -1,0 +1,52 @@
+region        = "us-east-1"
+customer_name = "acme"
+environment   = "prod"
+cluster_name  = "core"
+
+cluster_version = "1.35"
+vpc_id          = "vpc-0123456789abcdef0"
+private_subnet_ids = [
+  "subnet-0aaa0000000000001",
+  "subnet-0bbb0000000000002",
+  "subnet-0ccc0000000000003",
+]
+
+# Private-only API; reach it via VPN / CI runners in these ranges
+endpoint_private_access  = true
+endpoint_public_access   = false
+api_private_access_cidrs = ["10.20.0.0/16"]
+
+admin_role_arns = [
+  "arn:aws:iam::111122223333:role/terraform-ci",
+  "arn:aws:iam::111122223333:role/platform-admins",
+]
+
+node_groups = {
+  system = {
+    instance_types = ["m5.large"]
+    min_size       = 2
+    desired_size   = 3
+    max_size       = 4
+    labels         = { workload = "system" }
+    taints         = [{ key = "CriticalAddonsOnly", value = "true", effect = "NO_SCHEDULE" }]
+  }
+  apps = {
+    instance_types = ["m5.xlarge", "m5a.xlarge", "m6i.xlarge"]
+    min_size       = 3
+    desired_size   = 3
+    max_size       = 12
+    labels         = { workload = "apps" }
+  }
+}
+
+# Pin these once you've tested them in stg (aws eks describe-addon-versions ...)
+# addon_versions = {
+#   coredns    = "v1.x.y-eksbuild.n"
+#   kube-proxy = "v1.x.y-eksbuild.n"
+#   vpc-cni    = "v1.x.y-eksbuild.n"
+# }
+
+extra_tags = {
+  Owner      = "platform-team"
+  CostCenter = "1234"
+}

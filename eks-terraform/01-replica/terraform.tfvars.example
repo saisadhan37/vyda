@@ -1,0 +1,17 @@
+region        = "us-east-1"
+customer_name = "acme"
+environment   = "dev"
+cluster_name  = "core"
+
+cluster_version = "1.36"
+vpc_id          = "vpc-0123456789abcdef0"
+private_subnet_ids = [
+  "subnet-0aaa0000000000001",
+  "subnet-0bbb0000000000002",
+  "subnet-0ccc0000000000003",
+]
+
+extra_tags = {
+  Owner      = "platform-team"
+  CostCenter = "1234"
+}

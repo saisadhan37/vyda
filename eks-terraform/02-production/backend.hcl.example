@@ -1,0 +1,5 @@
+bucket       = "ibex-tfstate-<state-account-id>-us-east-1" # versioned + encrypted + private bucket
+key          = "clients/<customer>/<env>/eks/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true # S3-native locking (Terraform >= 1.10). On older versions use dynamodb_table instead.
